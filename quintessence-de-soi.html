@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quintessence de Soi — Virginie Pieraerts, Ostéopathe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ee;
+    --warm-white: #faf8f4;
+    --sand: #e8ddd0;
+    --terracotta: #c4896a;
+    --sage: #7a8c6e;
+    --deep-earth: #3d2f27;
+    --muted-gold: #b8965a;
+    --fog: #d4cdc6;
+    --text: #2e2520;
+    --light-text: #7a6e67;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(247, 243, 238, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 137, 106, 0.15);
+    transition: padding 0.4s ease;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    color: var(--deep-earth);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--terracotta); font-style: italic; }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--light-text);
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--terracotta); }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cream);
+    background: var(--terracotta);
+    padding: 0.6rem 1.5rem;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--deep-earth); transform: translateY(-1px); }
+
+  /* ─── HERO ────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 7rem;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -1px; top: 10%; bottom: 10%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--terracotta), transparent);
+  }
+
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 3rem;
+    height: 1px;
+    background: var(--terracotta);
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    line-height: 1.08;
+    color: var(--deep-earth);
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+    color: var(--light-text);
+    max-width: 34ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cream);
+    background: var(--deep-earth);
+    padding: 1rem 2.5rem;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--terracotta); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--light-text);
+    border-bottom: 1px solid var(--fog);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+  .hero-right {
+    position: relative;
+    background: var(--sand);
+    overflow: hidden;
+  }
+
+  .hero-right-inner {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 60% 40%, rgba(196,137,106,0.18) 0%, transparent 70%),
+      linear-gradient(160deg, var(--sand) 0%, #d6c8b8 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  /* Organic circle decorations */
+  .circle-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(196,137,106,0.25);
+  }
+
+  .c1 { width: 500px; height: 500px; top: 10%; left: 10%; }
+  .c2 { width: 300px; height: 300px; top: 30%; left: 30%; }
+  .c3 { width: 150px; height: 150px; top: 50%; left: 50%; border-color: rgba(122,140,110,0.3); }
+
+  .hero-portrait {
+    width: 75%;
+    height: 85%;
+    object-fit: cover;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: sepia(12%) saturate(80%);
+  }
+
+  .hero-portrait-placeholder {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 85%;
+    background: linear-gradient(to top, rgba(61,47,39,0.4), transparent);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 3rem;
+  }
+
+  .portrait-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(247,243,238,0.8);
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  /* Organic portrait SVG shape */
+  .portrait-frame {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 380px;
+    height: 520px;
+  }
+
+  /* ─── ANNOUNCEMENT BANNER ─────────────────── */
+  .banner {
+    background: var(--deep-earth);
+    color: var(--cream);
+    text-align: center;
+    padding: 0.85rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+  }
+
+  .banner strong { color: var(--muted-gold); }
+
+  /* ─── SERVICES SECTION ─────────────────────── */
+  .services {
+    padding: 8rem 7rem;
+    background: var(--warm-white);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 5rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+
+  .section-title-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.4rem, 3.5vw, 3.8rem);
+    color: var(--deep-earth);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-title-block p {
+    font-size: 0.85rem;
+    color: var(--light-text);
+    line-height: 1.8;
+    max-width: 55ch;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--terracotta), var(--muted-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+
+  .service-card:hover { transform: translateY(-6px); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(196,137,106,0.15);
+    position: absolute;
+    top: 1.5rem; right: 2rem;
+    line-height: 1;
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 2rem;
+    opacity: 0.7;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--deep-earth);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .service-card p {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--light-text);
+    margin-bottom: 2rem;
+  }
+
+  .service-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: gap 0.3s;
+  }
+
+  .service-link::after {
+    content: '→';
+    font-size: 0.9rem;
+  }
+
+  .service-link:hover { gap: 1.2rem; }
+
+  /* ─── PHILOSOPHY SECTION ─────────────────── */
+  .philosophy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+
+  .philosophy-visual {
+    background: var(--deep-earth);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .philosophy-visual-inner {
+    text-align: center;
+    padding: 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .philosophy-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 70% at 50% 50%, rgba(196,137,106,0.2) 0%, transparent 70%);
+  }
+
+  .big-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+    color: var(--cream);
+    line-height: 1.5;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  .big-quote::before {
+    content: '"';
+    font-size: 8rem;
+    color: var(--terracotta);
+    opacity: 0.3;
+    position: absolute;
+    top: -2rem; left: -1.5rem;
+    line-height: 1;
+    font-style: normal;
+  }
+
+  .quote-attr {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(247,243,238,0.4);
+    margin-top: 2rem;
+  }
+
+  .circle-ornament {
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(196,137,106,0.15);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .circle-ornament-2 {
+    width: 280px;
+    height: 280px;
+    animation-delay: 2s;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+    50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.8; }
+  }
+
+  .philosophy-content {
+    background: var(--sand);
+    padding: 7rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .philosophy-content .section-eyebrow {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .philosophy-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 3vw, 3rem);
+    color: var(--deep-earth);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .philosophy-content p {
+    font-size: 0.88rem;
+    line-height: 2;
+    color: var(--light-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .divider {
+    width: 3rem;
+    height: 1px;
+    background: var(--terracotta);
+    margin: 2.5rem 0;
+    opacity: 0.6;
+  }
+
+  .benefit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .benefit-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.03em;
+  }
+
+  .benefit-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    flex-shrink: 0;
+  }
+
+  /* ─── CTA BAND ──────────────────────────── */
+  .cta-band {
+    background: var(--terracotta);
+    padding: 5rem 7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .cta-band h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 3vw, 3.2rem);
+    color: var(--cream);
+    line-height: 1.2;
+    flex: 1;
+  }
+
+  .cta-band-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .btn-white {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--deep-earth);
+    background: var(--cream);
+    padding: 1rem 2.5rem;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .btn-white:hover { background: white; transform: translateY(-2px); }
+
+  .cta-phone {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: rgba(247,243,238,0.75);
+    text-decoration: none;
+  }
+
+  /* ─── BIORESONANCE / METAMORPHIQUE ────────── */
+  .extras {
+    padding: 8rem 7rem;
+    background: var(--cream);
+  }
+
+  .extras-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 5rem;
+  }
+
+  .extra-card {
+    position: relative;
+    padding: 4rem 3.5rem;
+    background: var(--warm-white);
+    border: 1px solid var(--sand);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .extra-card:hover {
+    border-color: var(--terracotta);
+    transform: translateY(-4px);
+  }
+
+  .extra-card-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .extra-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 2rem;
+    color: var(--deep-earth);
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+  }
+
+  .extra-card p {
+    font-size: 0.83rem;
+    line-height: 1.9;
+    color: var(--light-text);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ─── CONTACT SECTION ──────────────────── */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .contact-info {
+    background: var(--deep-earth);
+    padding: 7rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-info::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,137,106,0.1);
+    right: -200px; bottom: -200px;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 2.8vw, 3rem);
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .contact-detail-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  .contact-detail-value {
+    font-size: 0.95rem;
+    color: var(--cream);
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+
+  .contact-detail-value a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contact-detail-value a:hover { opacity: 1; }
+
+  .contact-form {
+    background: var(--warm-white);
+    padding: 7rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.8rem;
+    color: var(--deep-earth);
+    margin-bottom: 3rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--light-text);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--sand);
+    padding: 0.8rem 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-bottom-color: var(--terracotta);
+  }
+
+  .form-group textarea { height: 120px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .btn-submit {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--terracotta);
+    border: none;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 1rem;
+    align-self: flex-start;
+  }
+
+  .btn-submit:hover { background: var(--deep-earth); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─────────────────────────────── */
+  footer {
+    background: var(--deep-earth);
+    border-top: 1px solid rgba(196,137,106,0.2);
+    padding: 4rem 7rem 3rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .footer-brand .logo {
+    display: block;
+    margin-bottom: 1.5rem;
+    color: var(--cream);
+  }
+
+  .footer-brand p {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: rgba(247,243,238,0.45);
+    max-width: 28ch;
+  }
+
+  .footer-col h4 {
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .footer-col a {
+    font-size: 0.8rem;
+    color: rgba(247,243,238,0.5);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--terracotta); }
+
+  .footer-bottom {
+    background: var(--deep-earth);
+    padding: 1.5rem 7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(247,243,238,0.08);
+  }
+
+  .footer-bottom p {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,243,238,0.25);
+  }
+
+  /* ─── ANIMATIONS ──────────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE ──────────────────────────────── */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2.5rem 4rem; }
+    .hero-right { height: 60vw; min-height: 300px; }
+    .services { padding: 5rem 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .philosophy { grid-template-columns: 1fr; }
+    .philosophy-content { padding: 5rem 2.5rem; }
+    .cta-band { padding: 4rem 2.5rem; flex-direction: column; align-items: flex-start; }
+    .extras { padding: 5rem 2.5rem; }
+    .extras-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+    .contact-info { padding: 5rem 2.5rem; }
+    .contact-form { padding: 5rem 2.5rem; }
+    footer { grid-template-columns: 1fr 1fr; padding: 4rem 2.5rem 2rem; gap: 3rem; }
+    .footer-bottom { padding: 1.5rem 2.5rem; flex-direction: column; gap: 0.5rem; }
+    .section-header { grid-template-columns: 1fr; }
+    .section-eyebrow { writing-mode: horizontal-tb; transform: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div class="banner">
+  À partir du <strong>2 avril 2024</strong>, nouveau cabinet : <strong>2 rue Seguineau, Mérignac</strong>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Quintessence <span>de Soi</span></a>
+  <ul>
+    <li><a href="#soins">L'ostéopathie</a></li>
+    <li><a href="#approches">Biorésonance</a></li>
+    <li><a href="#virginie">Virginie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://www.doctolib.fr/osteopathe/merignac/virginie-pieraerts" target="_blank">Prendre rendez-vous</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-up">
+    <span class="hero-tag">Cabinet d'ostéopathie · Mérignac</span>
+    <h1>Vers la<br><em>quintessence</em><br>de soi</h1>
+    <p class="hero-sub">
+      Une approche bienveillante et holistique du soin, pour rétablir l'équilibre naturel de votre corps et vous accompagner vers un mieux-être profond.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://www.doctolib.fr/osteopathe/merignac/virginie-pieraerts" target="_blank">Prendre rendez-vous</a>
+      <a class="btn-ghost" href="#soins">Découvrir les soins</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="circle-deco c1"></div>
+      <div class="circle-deco c2"></div>
+      <div class="circle-deco c3"></div>
+      <div class="hero-portrait-placeholder">
+        <div class="portrait-label">
+          Virginie Pieraerts<br>
+          <span style="font-size:0.75rem; opacity:0.6; font-family: Jost, sans-serif; font-weight:200; letter-spacing:0.2em; text-transform: uppercase; font-style: normal;">Ostéopathe D.O.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="soins">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow">Les soins</span>
+    <div class="section-title-block">
+      <h2>L'ostéopathie douce,<br><em style="font-family: 'Cormorant Garamond', serif; font-style:italic;">au service de votre corps</em></h2>
+      <p>Par des manipulations précises et respectueuses, je travaille sur les tissus, les articulations et les muscles pour libérer les tensions et restaurer l'harmonie naturelle du corps.</p>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-up" style="transition-delay: 0.1s">
+      <span class="service-number">01</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="20" stroke="#c4896a" stroke-width="1"/>
+        <path d="M24 12 C24 12 30 18 30 24 C30 30 24 36 24 36 C24 36 18 30 18 24 C18 18 24 12 24 12Z" stroke="#c4896a" stroke-width="1" fill="none"/>
+        <line x1="12" y1="24" x2="36" y2="24" stroke="#c4896a" stroke-width="0.8" opacity="0.5"/>
+      </svg>
+      <h3>Ostéopathie Douce</h3>
+      <p>Approche thérapeutique bienveillante pour rétablir l'équilibre naturel du corps par des manipulations subtiles et respectueuses. Douleurs lombaires, cervicales, articulaires...</p>
+      <a class="service-link" href="https://www.quintessence-de-soi.fr/pourquoi-consulter-un-osteopathe/" target="_blank">En savoir plus</a>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay: 0.2s">
+      <span class="service-number">02</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="24" cy="28" rx="14" ry="12" stroke="#c4896a" stroke-width="1"/>
+        <path d="M24 8 Q28 12 24 16 Q20 20 24 24" stroke="#c4896a" stroke-width="1" fill="none"/>
+        <circle cx="24" cy="28" r="4" stroke="#c4896a" stroke-width="0.8"/>
+      </svg>
+      <h3>Ostéopathie & Grossesse</h3>
+      <p>Soulagement des douleurs, amélioration de la mobilité, préparation à l'accouchement et réduction du stress. Un accompagnement en douceur à chaque étape de votre grossesse.</p>
+      <a class="service-link" href="https://www.quintessence-de-soi.fr/osteopathie-et-grossesse-un-soutien-essentiel-pour-le-bien-etre-maternel/" target="_blank">En savoir plus</a>
+    </div>
+
+    <div class="service-card fade-up" style="transition-delay: 0.3s">
+      <span class="service-number">03</span>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="16" r="8" stroke="#c4896a" stroke-width="1"/>
+        <path d="M16 32 Q20 28 24 30 Q28 32 32 28" stroke="#c4896a" stroke-width="1" fill="none"/>
+        <circle cx="24" cy="16" r="3" stroke="#c4896a" stroke-width="0.7"/>
+        <line x1="24" y1="24" x2="24" y2="38" stroke="#c4896a" stroke-width="0.8" opacity="0.5"/>
+      </svg>
+      <h3>Ostéopathie Bébés & Enfants</h3>
+      <p>Coliques, sommeil, apprentissage de la marche, retournement... Un suivi attentif et doux pour accompagner le développement harmonieux de votre enfant dès la naissance.</p>
+      <a class="service-link" href="https://www.quintessence-de-soi.fr/osteopathie-et-nourrisson-bebe-favoriser-un-developpement-sain/" target="_blank">En savoir plus</a>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="virginie">
+  <div class="philosophy-visual">
+    <div class="circle-ornament"></div>
+    <div class="circle-ornament circle-ornament-2"></div>
+    <div class="philosophy-visual-inner">
+      <p class="big-quote">
+        La vie n'est pas d'attendre que l'orage passe. C'est d'apprendre à danser sous la pluie.
+      </p>
+      <p class="quote-attr">— Philosophie du cabinet</p>
+    </div>
+  </div>
+  <div class="philosophy-content">
+    <span class="section-eyebrow">Votre ostéopathe</span>
+    <h2>Bienvenue chez<br>Virginie Pieraerts</h2>
+    <p>
+      Je suis heureuse de vous accueillir dans mon cabinet de Mérignac, près de Bordeaux. Passionnée par la santé et le bien-être de mes patients, je vous propose une approche ostéopathique holistique, bienveillante et profondément humaine.
+    </p>
+    <div class="divider"></div>
+    <ul class="benefit-list">
+      <li>Soulagement durable des douleurs lombaires et cervicales</li>
+      <li>Amélioration de la mobilité et de la qualité de vie</li>
+      <li>Soutien à la circulation sanguine et au système immunitaire</li>
+      <li>Accompagnement de la grossesse et du post-partum</li>
+      <li>Prise en charge douce des nourrissons et enfants</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Prêt(e) à prendre<br>soin de vous ?</h2>
+  <div class="cta-band-right">
+    <a class="btn-white" href="https://www.doctolib.fr/osteopathe/merignac/virginie-pieraerts" target="_blank">Réserver une consultation</a>
+    <a class="cta-phone" href="tel:0679633141">ou appeler le 06 79 63 31 41</a>
+  </div>
+</div>
+
+<!-- EXTRAS -->
+<section class="extras" id="approches">
+  <div class="section-header fade-up">
+    <span class="section-eyebrow">Approches complémentaires</span>
+    <div class="section-title-block">
+      <h2>Aller plus loin<br><em style="font-family: 'Cormorant Garamond', serif; font-style:italic;">dans l'équilibre</em></h2>
+      <p>En complément de l'ostéopathie, je vous propose des approches énergétiques et vibratoires pour vous accompagner dans une transformation plus profonde.</p>
+    </div>
+  </div>
+
+  <div class="extras-grid">
+    <div class="extra-card fade-up">
+      <span class="extra-card-tag">Thérapie vibratoire</span>
+      <h3>Biorésonance</h3>
+      <p>La biorésonance est une méthode thérapeutique qui utilise les fréquences électromagnétiques naturelles du corps pour identifier et rééquilibrer les perturbations énergétiques. Une approche douce et non invasive pour soutenir votre santé en profondeur.</p>
+      <a class="service-link" href="https://www.quintessence-de-soi.fr/decouvrez-la-bioresonance-avec-virginie-pieraerts/" target="_blank">Découvrir la biorésonance</a>
+    </div>
+    <div class="extra-card fade-up" style="transition-delay: 0.15s">
+      <span class="extra-card-tag">Soin énergétique</span>
+      <h3>Massage Métamorphique</h3>
+      <p>Le massage métamorphique est une technique douce centrée sur les pieds, les mains et la tête, visant à libérer les schémas de comportement profondément enracinés. Il invite à une transformation intérieure en douceur, en soutenant l'être dans son processus de devenir.</p>
+      <a class="service-link" href="https://www.quintessence-de-soi.fr/massage-metamorphique/" target="_blank">Découvrir le massage métamorphique</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <h2>Besoin<br>d'une séance ?</h2>
+    <div class="contact-details">
+      <div class="contact-detail">
+        <span class="contact-detail-label">Téléphone</span>
+        <div class="contact-detail-value"><a href="tel:0679633141">06 79 63 31 41</a></div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Email</span>
+        <div class="contact-detail-value"><a href="mailto:virginie@capalvito.com">virginie@capalvito.com</a></div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Adresse</span>
+        <div class="contact-detail-value">2 rue Seguineau<br>33700 Mérignac</div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-label">Horaires</span>
+        <div class="contact-detail-value">Du lundi au vendredi<br>Sur rendez-vous</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3>Envoyez-moi<br>un message</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Votre nom</label>
+        <input type="text" placeholder="Marie Dupont">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="marie@exemple.fr">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Objet</label>
+      <input type="text" placeholder="Demande de rendez-vous">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Votre message..."></textarea>
+    </div>
+    <button class="btn-submit">Envoyer le message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a class="logo" href="#">Quintessence <span>de Soi</span></a>
+    <p>Cabinet d'ostéopathie bienveillant et holistique, à Mérignac, au cœur de la métropole bordelaise.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Soins</h4>
+    <ul>
+      <li><a href="#">Ostéopathie douce</a></li>
+      <li><a href="#">Grossesse</a></li>
+      <li><a href="#">Bébés & Enfants</a></li>
+      <li><a href="#">Biorésonance</a></li>
+      <li><a href="#">Massage Métamorphique</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="#">Accueil</a></li>
+      <li><a href="#">Virginie Pieraerts</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Rendez-vous</h4>
+    <ul>
+      <li><a href="https://www.doctolib.fr/osteopathe/merignac/virginie-pieraerts" target="_blank">Via Doctolib</a></li>
+      <li><a href="tel:0679633141">06 79 63 31 41</a></li>
+      <li><a href="mailto:virginie@capalvito.com">Par email</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2024 Quintessence de Soi — Virginie Pieraerts, Ostéopathe D.O.</p>
+  <p>Mérignac, Bordeaux</p>
+</div>
+
+<script>
+  // Scroll fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Initial hero animation
+  document.querySelector('.hero-left').style.transitionDelay = '0.2s';
+  setTimeout(() => {
+    document.querySelector('.hero-left').classList.add('visible');
+  }, 100);
+</script>
+</body>
+</html>
